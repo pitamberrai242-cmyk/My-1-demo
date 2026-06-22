@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Math Galaxy - Ultimate Mathematics Learning Platform</title>
+    <style>
+        /* ==========================
+   GLOBAL STYLES
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7ff;
+    color:#222;
+    line-height:1.6;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#ffffff;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#2563eb;
+}
+
+nav a{
+    text-decoration:none;
+    margin:0 12px;
+    color:#333;
+    font-weight:600;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:#2563eb;
+}
+
+#darkModeBtn{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ==========================
+   HERO SECTION
+========================== */
+
+.hero{
+    text-align:center;
+    padding:100px 10%;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    font-size:20px;
+}
+
+.hero-btn{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:10px;
+    background:white;
+    color:#2563eb;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* ==========================
+   STATS
+========================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    padding:60px 8%;
+}
+
+.stat-box{
+    background:white;
+    text-align:center;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.stat-box h2{
+    color:#2563eb;
+    font-size:40px;
+}
+
+/* ==========================
+   SECTION TITLE
+========================== */
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:40px;
+    color:#2563eb;
+}
+
+/* ==========================
+   TOPICS
+========================== */
+
+#topics{
+    padding:80px 8%;
+}
+
+.topics-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+/* ==========================
+   FORMULAS
+========================== */
+
+#formulas{
+    padding:80px 8%;
+    background:#eef3ff;
+}
+
+.formula-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.formula-card{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.formula-card h3{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+
+.formula-card p{
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* ==========================
+   HISTORY
+========================== */
+
+#history{
+    padding:80px 8%;
+}
+
+.history-box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.history-box h3{
+    margin-top:20px;
+    color:#2563eb;
+}
+
+/* ==========================
+   QUIZ
+========================== */
+
+#quiz{
+    padding:80px 8%;
+    background:#eef3ff;
+}
+
+.quiz-box{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.quiz-box button{
+    padding:12px 20px;
+    margin:10px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#quizResult{
+    margin-top:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* ==========================
+   CALCULATOR
+========================== */
+
+#calculator{
+    padding:80px 8%;
+}
+
+.calculator{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+.calculator input{
+    width:100%;
+    padding:15px;
+    margin-bottom:15px;
+    border:2px solid #ddd;
+    border-radius:10px;
+    font-size:18px;
+}
+
+.calc-buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-top:10px;
+}
+
+.calc-buttons button{
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+}
+
+#calcResult{
+    margin-top:20px;
+    color:#2563eb;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+.footer{
+    background:#0f172a;
+    color:white;
+    padding:70px 8% 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:40px;
+}
+
+.footer h2,
+.footer h3{
+    margin-bottom:15px;
+}
+
+.footer ul{
+    list-style:none;
+}
+
+.footer ul li{
+    margin:10px 0;
+}
+
+.footer ul li a{
+    color:#cbd5e1;
+    text-decoration:none;
+}
+
+.footer input{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    margin-bottom:10px;
+}
+
+.footer button{
+    width:100%;
+    padding:12px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.footer-bottom{
+    margin-top:40px;
+    border-top:1px solid rgba(255,255,255,.2);
+    text-align:center;
+    padding-top:20px;
+}
+/* ==========================
+   DARK MODE
+========================== */
+
+.dark-mode{
+    background:#0f172a;
+    color:white;
+}
+
+.dark-mode header,
+.dark-mode .card,
+.dark-mode .formula-card,
+.dark-mode .history-box,
+.dark-mode .quiz-box,
+.dark-mode .calculator,
+.dark-mode .stat-box{
+    background:#1e293b;
+    color:white;
+}
+
+.dark-mode nav a{
+    color:white;
+}
+
+.dark-mode input{
+    background:#334155;
+    color:white;
+    border:none;
+}
+
+/* ==========================
+   OWNER SECTION
+========================== */
+
+.owner-section{
+    padding:80px 8%;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+}
+
+.owner-box{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.owner-box h3{
+    font-size:35px;
+    color:#2563eb;
+    margin-bottom:20px;
+}
+
+.owner-box p{
+    font-size:18px;
+    color:#555;
+    margin-bottom:15px;
+}
+
+/* Dark Mode */
+
+.dark-mode .owner-box{
+    background:#1e293b;
+    color:white;
+}
+
+.dark-mode .owner-box p{
+    color:#cbd5e1;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    nav{
+        text-align:center;
+    }
+
+    nav a{
+        display:inline-block;
+        margin:8px;
+    }
+
+    .section-title{
+        font-size:30px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">📘 Math Galaxy</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#topics">Topics</a>
+            <a href="#formulas">Formulas</a>
+            <a href="#history">History</a>
+            <a href="#quiz">Quiz</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#owner">Owner</a>
+        </nav>
+
+        <button id="darkModeBtn">🌙 Dark Mode</button>
+    </header>
+
+     
+
+</section>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Master Mathematics From Basic To Advanced</h1>
+        <p>
+            Learn Algebra, Geometry, Trigonometry, Calculus,
+            Statistics and much more with interactive quizzes,
+            calculators and exercises.
+        </p>
+
+       <button class="hero-btn" onclick="document.getElementById('topics').scrollIntoView({behavior:'smooth'})">
+    Start Learning
+</button>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stat-box">
+            <h2>5000+</h2>
+            <p>Questions</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>100+</h2>
+            <p>Topics</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>500+</h2>
+            <p>Formulas</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>50+</h2>
+            <p>Quizzes</p>
+        </div>
+    </section>
+
+    <!-- Topics -->
+    <section id="topics">
+        <h2 class="section-title">Math Topics</h2>
+
+        <div class="topics-grid">
+
+            <div class="card">
+                <h3>Arithmetic</h3>
+                <p>Numbers, Fractions, Percentages</p>
+            </div>
+
+            <div class="card">
+                <h3>Algebra</h3>
+                <p>Variables, Equations, Functions</p>
+            </div>
+
+            <div class="card">
+                <h3>Geometry</h3>
+                <p>Shapes, Angles, Area & Volume</p>
+            </div>
+
+            <div class="card">
+                <h3>Trigonometry</h3>
+                <p>Sin, Cos, Tan & Identities</p>
+            </div>
+
+            <div class="card">
+                <h3>Calculus</h3>
+                <p>Limits, Derivatives & Integration</p>
+            </div>
+
+            <div class="card">
+                <h3>Statistics</h3>
+                <p>Mean, Median, Mode & Data</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Formula Library -->
+    <section id="formulas">
+        <h2 class="section-title">Popular Formulas</h2>
+
+        <div class="formula-container">
+
+            <div class="formula-card">
+                <h3>Pythagoras Theorem</h3>
+                <p>a² + b² = c²</p>
+            </div>
+
+            <div class="formula-card">
+                <h3>Area of Circle</h3>
+                <p>πr²</p>
+            </div>
+
+            <div class="formula-card">
+                <h3>Quadratic Formula</h3>
+                <p>x = (-b ± √(b²-4ac)) / 2a</p>
+            </div>
+
+            <div class="formula-card">
+                <h3>Slope Formula</h3>
+                <p>m = (y₂ - y₁)/(x₂ - x₁)</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="challenge">
+<h2 class="section-title">Daily Challenge</h2>
+
+<div class="quiz-box">
+<h3>Solve: 25² = ?</h3>
+
+<button>625</button>
+<button>525</button>
+<button>725</button>
+
+</div>
+</section>
+
+    <!-- History -->
+    <section id="history">
+        <h2 class="section-title">History of Mathematics</h2>
+
+        <div class="history-box">
+
+           <h3>Ancient Mathematics</h3>
+<p>
+Ancient civilizations such as Egypt,
+Babylon and Mesopotamia developed
+mathematics for trade, taxes,
+construction and astronomy.
+</p>
+
+<h3>Greek Mathematics</h3>
+<p>
+Euclid created geometry,
+Pythagoras developed theorem,
+and Archimedes contributed
+to engineering and calculations.
+</p>
+
+<h3>Indian Mathematics</h3>
+<p>
+Aryabhata introduced advanced
+mathematics and astronomy.
+Brahmagupta formalized zero.
+</p>
+
+<h3>Islamic Golden Age</h3>
+<p>
+Al-Khwarizmi introduced algebra,
+which became the foundation of
+modern mathematics.
+</p>
+
+<h3>Modern Mathematics</h3>
+<p>
+Today mathematics powers
+AI, Machine Learning,
+Robotics, Space Science,
+Finance and Engineering.
+</p>
+
+        </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz">
+        <h2 class="section-title">Quick Math Quiz</h2>
+
+        <div class="quiz-box">
+
+            <h3>What is 12 × 8 ?</h3>
+
+            <button onclick="checkAnswer(96)">96</button>
+            <button onclick="checkAnswer(90)">90</button>
+            <button onclick="checkAnswer(88)">88</button>
+
+            <p id="quizResult"></p>
+
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator">
+        <h2 class="section-title">Simple Calculator</h2>
+
+        <div class="calculator">
+
+            <input type="number" id="num1" placeholder="First Number">
+
+            <input type="number" id="num2" placeholder="Second Number">
+
+            <div class="calc-buttons">
+                <button onclick="calculate('+')">+</button>
+                <button onclick="calculate('-')">-</button>
+                <button onclick="calculate('*')">×</button>
+                <button onclick="calculate('/')">÷</button>
+            </div>
+
+            <h3 id="calcResult">Result: 0</h3>
+
+        </div>
+    </section>
+
+     
+ 
+
+ 
+
+ 
+
+ 
+
+</section>
+
+<!-- Owner Section -->
+<section id="owner" class="owner-section">
+
+    <h2 class="section-title">Website Owner</h2>
+
+    <div class="owner-box">
+        <h3>Pitamber Rai</h3>
+
+        <p>
+            Founder and Creator of <strong>Math Galaxy</strong>.
+            Passionate about making mathematics easy, interactive,
+            and enjoyable for students around the world.
+        </p>
+
+        <p>
+            Dedicated to providing high-quality educational content,
+            quizzes, formulas, and learning resources for every learner.
+        </p>
+    </div>
+
+</section>
+
+    <footer class="footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <h2>📘 Math Galaxy</h2>
+            <p>
+                Learn Mathematics from Basic to Advanced with
+                quizzes, calculators, formulas and interactive lessons.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#topics">Topics</a></li>
+                <li><a href="#formulas">Formulas</a></li>
+                <li><a href="#quiz">Quiz</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Resources</h3>
+            <ul>
+                <li><a href="#">Worksheets</a></li>
+                <li><a href="#">Practice Tests</a></li>
+                <li><a href="#">Video Lessons</a></li>
+                <li><a href="#">Formula PDF</a></li>
+            </ul>
+        </div>
+
+         
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Math Galaxy | Designed with ❤️ for Students</p>
+    </div>
+
+</footer>
+
+    <script src="script.js"></script>
+    <script>
+       function openTopics(){
+    document
+    .getElementById("topics")
+    .scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+
+        function checkAnswer(answer){
+
+    let result =
+    document.getElementById("quizResult");
+
+    if(answer === 96){
+        result.innerHTML =
+        "✅ Correct Answer!";
+        result.style.color = "green";
+    }
+    else{
+        result.innerHTML =
+        "❌ Wrong Answer";
+        result.style.color = "red";
+    }
+}
+    </script>
+
+</body>
+</html>
